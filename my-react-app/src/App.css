@@ -1,0 +1,91 @@
+/* =========================
+   ULTRA MODERN AGENCY BACKGROUND
+========================= */
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #050816;
+  color: white;
+  font-family: sans-serif;
+  position: relative;
+
+  /* Modern Grid */
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+
+  background-size: 55px 55px;
+}
+
+/* Top Glow */
+body::before {
+  content: "";
+  position: fixed;
+  top: -250px;
+  left: -250px;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(93, 95, 255, 0.25) 0%,
+    rgba(93, 95, 255, 0.08) 30%,
+    transparent 70%);
+  filter: blur(90px);
+  z-index: -2;
+  animation: floatOne 10s ease-in-out infinite alternate;
+}
+
+/* Bottom Glow */
+body::after {
+  content: "";
+  position: fixed;
+  bottom: -300px;
+  right: -300px;
+  width: 800px;
+  height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(0, 229, 255, 0.18) 0%,
+    rgba(0, 229, 255, 0.06) 35%,
+    transparent 70%);
+  filter: blur(100px);
+  z-index: -2;
+  animation: floatTwo 12s ease-in-out infinite alternate;
+}
+
+/* Extra Noise Layer */
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+
+  background-size: 3px 3px;
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Animations */
+@keyframes floatOne {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(120px, 80px);
+  }
+}
+
+@keyframes floatTwo {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(-100px, -60px);
+  }
+}
+
